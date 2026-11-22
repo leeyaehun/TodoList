@@ -1,0 +1,7 @@
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 12px;
+}
