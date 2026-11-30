@@ -5,3 +5,13 @@
   gap: 48px;
   margin-bottom: 12px;
 }
+
+.circle-button {
+  border-radius: 50%;
+  border: none;
+  background-color: aqua;
+  color: #333;
+  padding: 10px;
+  width: auto;
+  height: auto;
+}
