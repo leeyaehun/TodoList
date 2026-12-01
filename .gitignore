@@ -6,3 +6,16 @@
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Accidental nested repository
+/backend/backend/
