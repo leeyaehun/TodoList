@@ -1,33 +1,44 @@
 package backend;
 
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
 import java.util.List;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @Service
 public class TaskService {
-    private List<Task> tasks = new ArrayList<>();
-    private Long nextId = 1L;
+    private final JdbcTemplate jdbcTemplate;
+
+    public TaskService(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
 
     public void addTask(Task task) {
-        backend.Task newTask = new Task(nextId++, task.getTitle());
-        tasks.add(newTask);
+        String sql = "INSERT INTO tasks (title, completed) VALUES (?, ?)";
+        jdbcTemplate.update(sql, task.getTitle(), false);
     }
 
     public List<Task> getAllTasks() {
-        return tasks;
+        String sql = "SELECT * FROM tasks";
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Task task = new Task(
+                    rs.getLong("id"),
+                    rs.getString("title")
+            );
+
+            task.setCompleted(rs.getBoolean("completed"));
+
+            return task;
+        });
     }
 
     public void completeTask(Long id) {
-        for (Task task : tasks) {
-            if (task.getId().equals(id)) {
-                task.setCompleted(true);
-                return;
-            }
-        }
+        String sql = "UPDATE tasks SET completed = ? WHERE id = ?";
+        jdbcTemplate.update(sql, true, id);
     }
 
     public void deleteTask(Long id) {
-        tasks.removeIf(task -> id.equals(task.getId()));
+        String sql = "DELETE FROM tasks WHERE id = ?";
+        jdbcTemplate.update(sql, id);
     }
 }
